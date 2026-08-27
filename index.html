@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DescentOfAngel — Dawn Till Dusk. in IT">
+  <title>DescentOfAngel | Dawn Till Dusk. in IT</title>
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+    :root{
+      --bg:#010202;--panel:#070a0b;--border:#17201e;
+      --text:#ededed;--muted:#68706f;--green:#00ff9d;
+    }
+    body{
+      background:var(--bg);color:var(--text);
+      font-family:Arial,Helvetica,sans-serif;overflow-x:hidden;
+    }
+    .grid{
+      position:fixed;inset:0;z-index:-2;
+      background-image:
+        linear-gradient(rgba(0,255,157,.025) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(0,255,157,.025) 1px,transparent 1px);
+      background-size:55px 55px;
+      mask-image:linear-gradient(to bottom,#000,transparent 90%);
+    }
+    .glow{
+      position:fixed;width:550px;height:550px;border-radius:50%;
+      background:var(--green);filter:blur(160px);opacity:.035;
+      pointer-events:none;z-index:-1;transition:.2s;
+    }
+    header{
+      position:fixed;top:0;width:100%;z-index:20;
+      background:rgba(1,2,2,.88);backdrop-filter:blur(18px);
+      border-bottom:1px solid var(--border);
+    }
+    nav{
+      max-width:1250px;height:75px;margin:auto;padding:0 25px;
+      display:flex;align-items:center;justify-content:space-between;
+    }
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo-icon{
+      width:40px;height:40px;border:1px solid var(--green);
+      display:grid;place-items:center;color:var(--green);
+      font-family:monospace;font-weight:bold;
+    }
+    .logo strong{display:block;font-size:12px;letter-spacing:3px}
+    .logo small{
+      display:block;color:#59605f;font:8px monospace;letter-spacing:4px;margin-top:3px
+    }
+    .nav-links{display:flex;gap:24px}
+    .nav-links a{
+      color:#646b69;text-decoration:none;font:10px monospace;
+      transition:.3s
+    }
+    .nav-links a:hover{color:var(--green)}
+    .hero{
+      min-height:100vh;max-width:1250px;margin:auto;padding:145px 25px 90px;
+      display:grid;grid-template-columns:1fr 390px;gap:80px;align-items:center;
+    }
+    .status{
+      display:inline-flex;align-items:center;gap:9px;
+      border:1px solid #19362b;padding:8px 12px;
+      color:#5c927c;font:9px monospace;
+    }
+    .status-dot{
+      width:6px;height:6px;border-radius:50%;background:var(--green);
+      box-shadow:0 0 12px var(--green);animation:pulse 1.5s infinite
+    }
+    @keyframes pulse{50%{opacity:.3}}
+    .brand-line{color:var(--green);font:10px monospace;letter-spacing:5px;margin-top:28px}
+    h1{
+      font-size:clamp(65px,9vw,125px);line-height:.84;
+      letter-spacing:-7px;margin:25px 0
+    }
+    h1 span{color:transparent;-webkit-text-stroke:1px #666}
+    .typing{color:var(--green);font:17px monospace;margin-bottom:25px}
+    .cursor{animation:blink 1s infinite}
+    @keyframes blink{50%{opacity:0}}
+    .intro{max-width:600px;color:#747b79;font-size:15px;line-height:1.9}
+    .buttons{display:flex;gap:12px;margin-top:32px}
+    .btn{
+      padding:14px 21px;text-decoration:none;font:10px monospace;
+      transition:.3s
+    }
+    .primary{background:var(--green);color:#000}
+    .outline{border:1px solid #252b2a;color:#888}
+    .btn:hover{transform:translateY(-3px)}
+    .outline:hover{border-color:var(--green);color:var(--green)}
+    .terminal{
+      background:#030505;border:1px solid #19221f;
+      box-shadow:0 30px 90px rgba(0,0,0,.8)
+    }
+    .terminal-head{
+      height:44px;border-bottom:1px solid #19221f;padding:0 15px;
+      display:flex;align-items:center;gap:18px;color:#4d5553;font:9px monospace
+    }
+    .dots{display:flex;gap:6px}.dots i{width:8px;height:8px;border-radius:50%;background:#292e2d}
+    .terminal-body{padding:24px;font:10px/2 monospace}
+    .green{color:var(--green)!important}.output{color:#68706e;padding-left:14px;margin-bottom:10px}
+    .section{max-width:1050px;margin:auto;padding:130px 25px}
+    .label{color:var(--green);font:9px monospace;letter-spacing:3px;margin-bottom:13px}
+    .section h2,.dawn h2{font-size:55px;letter-spacing:-4px}
+    .section h2 span,.dawn h2 span,.contact h2 span{color:transparent;-webkit-text-stroke:1px #555}
+    .about-grid{display:grid;grid-template-columns:1fr 390px;gap:80px;margin-top:60px}
+    .about-text p{color:#747b79;font-size:15px;line-height:2;margin-bottom:18px}
+    .about-text strong{color:#eee}
+    .profile{
+      background:var(--panel);border:1px solid var(--border);padding:25px
+    }
+    .profile-top{display:flex;justify-content:space-between;color:#4c5452;font:8px monospace}
+    .avatar{
+      width:100px;height:100px;margin:30px auto 18px;border:1px solid var(--green);
+      display:grid;place-items:center;color:var(--green);font:30px monospace;
+      box-shadow:0 0 35px rgba(0,255,157,.08)
+    }
+    .profile h3{text-align:center;letter-spacing:3px}.profile>p{text-align:center;color:#555;font:9px monospace}
+    .data{margin-top:28px;border-top:1px solid var(--border)}
+    .data div{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border)}
+    .data span,.data b{font:8px monospace}.data span{color:#444}.data b{color:#888}
+    .dawn{max-width:1050px;margin:auto;padding:80px 25px 130px}
+    .subtitle{color:#555;font:10px monospace;margin-top:12px}
+    .timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:55px}
+    .time-card{background:var(--bg);padding:30px;min-height:210px;transition:.3s}
+    .time-card:hover{background:#060b09}
+    .time{color:var(--green);font:11px monospace}.line{height:1px;background:#1b2521;margin:28px 0}
+    .time-card h3{font-size:21px;margin-bottom:10px}.time-card p{color:#606866;font-size:12px;line-height:1.8}
+    .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:55px}
+    .skill{background:var(--bg);padding:30px;min-height:210px;transition:.3s}
+    .skill:hover{background:#060b09;transform:translateY(-4px)}
+    .icon{color:var(--green);font:25px monospace;margin-bottom:25px}
+    .skill h3{font-size:17px;margin-bottom:10px}.skill p{color:#606866;font-size:12px;line-height:1.8}
+    .tag{display:inline-block;margin-top:18px;border:1px solid #1c2923;padding:5px 8px;color:#4e7564;font:7px monospace}
+    .projects{margin-top:55px;border-top:1px solid var(--border)}
+    .project{
+      display:grid;grid-template-columns:70px 1fr 35px;gap:20px;
+      align-items:center;padding:32px 0;border-bottom:1px solid var(--border);transition:.3s
+    }
+    .project:hover{padding-left:12px;background:rgba(0,255,157,.008)}
+    .num{color:#333;font:10px monospace}.project small{color:var(--green);font:8px monospace}
+    .project h3{font-size:22px;margin:7px 0}.project p{color:#5e6663;font-size:12px}
+    .project .arrow{color:#444;font-size:24px}.project:hover .arrow{color:var(--green);transform:translate(4px,-4px)}
+    .tags{display:flex;gap:7px;margin-top:13px}.tags span{border:1px solid #1d2522;padding:5px 7px;color:#555;font:7px monospace}
+    .contact{
+      text-align:center;padding:170px 25px;border-top:1px solid var(--border);
+      border-bottom:1px solid var(--border)
+    }
+    .contact h2{font-size:clamp(55px,8vw,95px);line-height:.9;letter-spacing:-6px;margin:22px 0}
+    .contact>p{color:#555}
+    .email{
+      display:inline-flex;gap:22px;margin:32px 0 18px;padding:15px 20px;
+      border:1px solid #222;text-decoration:none;font:10px monospace
+    }
+    .email span{color:#444}.email strong{color:var(--green)}
+    .contact button{
+      padding:14px 22px;background:transparent;border:1px solid var(--green);
+      color:var(--green);font:10px monospace;cursor:pointer;transition:.3s
+    }
+    .contact button:hover{background:var(--green);color:#000;box-shadow:0 0 30px rgba(0,255,157,.2)}
+    #message{margin-top:18px!important;color:var(--green)!important;font:9px monospace}
+    footer{
+      max-width:1250px;margin:auto;padding:32px 25px;display:flex;
+      justify-content:space-between;align-items:center;color:#3d4542;font:8px monospace
+    }
+    footer strong{color:#aaa;display:block;letter-spacing:2px}
+    footer strong span{color:var(--green)}
+    footer small{letter-spacing:4px}.online{color:var(--green)}
+    @media(max-width:900px){
+      .nav-links{display:none}.hero{grid-template-columns:1fr;gap:55px}
+      .about-grid{grid-template-columns:1fr}.skills{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:600px){
+      h1{font-size:60px}.section h2,.dawn h2{font-size:42px}
+      .buttons{flex-direction:column}.btn{text-align:center}
+      .skills,.timeline{grid-template-columns:1fr}
+      .email{flex-direction:column;gap:7px}
+      .project{grid-template-columns:40px 1fr 20px}
+      footer{flex-direction:column;gap:18px;text-align:center}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="grid"></div>
+  <div class="glow" id="glow"></div>
+
+  <header>
+    <nav>
+      <div class="logo">
+        <div class="logo-icon">&lt;/&gt;</div>
+        <div>
+          <strong>DESCENT</strong>
+          <small>DAWN TILL DUSK.</small>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="#home">HOME</a>
+        <a href="#about">ABOUT</a>
+        <a href="#skills">SKILLS</a>
+        <a href="#projects">PROJECTS</a>
+        <a href="#contact">CONTACT</a>
+      </div>
+    </nav>
+  </header>
+
+  <section id="home" class="hero">
+    <div>
+      <div class="status"><span class="status-dot"></span>SYSTEM ONLINE</div>
+      <p class="brand-line">DAWN TILL DUSK. IN IT</p>
+
+      <h1>I'M <span>DESCENT</span><br>OF ANGEL.</h1>
+
+      <div class="typing">&gt; <span id="typing"></span><span class="cursor">_</span></div>
+
+      <p class="intro">
+        Welcome to my digital space. I'm Descent, also known as DescentOfAngel —
+        a coder, gamer, web developer and technology enthusiast who enjoys
+        building, experimenting and learning new things.
+      </p>
+
+      <div class="buttons">
+        <a class="btn primary" href="#about">ENTER MY WORLD →</a>
+        <a class="btn outline" href="#contact">CONTACT</a>
+      </div>
+    </div>
+
+    <div class="terminal">
+      <div class="terminal-head">
+        <div class="dots"><i></i><i></i><i></i></div>
+        descent@dawntilldusk:~
+      </div>
+      <div class="terminal-body">
+        <p><span class="green">descent@system</span>:~$ whoami</p>
+        <p class="output">DescentOfAngel</p>
+        <p><span class="green">descent@system</span>:~$ identity</p>
+        <p class="output">Descent<br>DescentOfAngel</p>
+        <p><span class="green">descent@system</span>:~$ mission</p>
+        <p class="output">Learn. Build. Create.</p>
+        <p><span class="green">descent@system</span>:~$ status</p>
+        <p class="green">ONLINE ✓</p>
+        <p><span class="green">descent@system</span>:~$ <span class="cursor">_</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <div class="label">01 / IDENTITY</div>
+    <h2>ABOUT <span>ME</span></h2>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Hey! I'm <strong>Descent</strong>, also known as <strong>DescentOfAngel</strong>.</p>
+        <p>I'm interested in coding, gaming, web development, computers and pretty much anything involving technology.</p>
+        <p><strong>Dawn Till Dusk. in IT</strong> represents constantly learning, creating and exploring technology from the beginning of the day until the end.</p>
+        <p>I'm always looking for something new to build, something new to learn, or another problem to solve.</p>
+      </div>
+
+      <div class="profile">
+        <div class="profile-top"><span>USER_PROFILE</span><span class="green">ACTIVE</span></div>
+        <div class="avatar">DA</div>
+        <h3>DESCENT</h3>
+        <p>DescentOfAngel</p>
+
+        <div class="data">
+          <div><span>ROLE</span><b>TECH ENTHUSIAST</b></div>
+          <div><span>FOCUS</span><b>IT / DEVELOPMENT</b></div>
+          <div><span>STATUS</span><b class="green">ONLINE</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dawn">
+    <div class="label">02 / PHILOSOPHY</div>
+    <h2>DAWN TILL <span>DUSK.</span></h2>
+    <p class="subtitle">Learn. Build. Explore. Repeat.</p>
+
+    <div class="timeline">
+      <div class="time-card">
+        <div class="time">06:00</div><div class="line"></div>
+        <h3>DAWN</h3><p>New ideas begin. New technology to discover.</p>
+      </div>
+      <div class="time-card">
+        <div class="time">12:00</div><div class="line"></div>
+        <h3>BUILD</h3><p>Code, experiment, design, test and create.</p>
+      </div>
+      <div class="time-card">
+        <div class="time">18:00</div><div class="line"></div>
+        <h3>DUSK</h3><p>Learn from mistakes and prepare for tomorrow.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="section">
+    <div class="label">03 / CAPABILITIES</div>
+    <h2>MY <span>SKILLS</span></h2>
+
+    <div class="skills">
+      <div class="skill"><div class="icon">&lt;/&gt;</div><h3>CODING</h3><p>Creating programs and experimenting with code.</p><span class="tag">CODE</span></div>
+      <div class="skill"><div class="icon">01</div><h3>WEB DEVELOPMENT</h3><p>Building websites with HTML, CSS and JavaScript.</p><span class="tag">WEB</span></div>
+      <div class="skill"><div class="icon">🎮</div><h3>GAMING</h3><p>Exploring games, systems and interactive worlds.</p><span class="tag">PLAY</span></div>
+      <div class="skill"><div class="icon">⚡</div><h3>TECHNOLOGY</h3><p>Learning about computers, software and emerging tech.</p><span class="tag">TECH</span></div>
+      <div class="skill"><div class="icon">?</div><h3>PROBLEM SOLVING</h3><p>Breaking complicated problems into smaller challenges.</p><span class="tag">SOLVE</span></div>
+      <div class="skill"><div class="icon">∞</div><h3>LEARNING</h3><p>Always learning, improving and trying new things.</p><span class="tag">GROW</span></div>
+    </div>
+  </section>
+
+  <section id="projects" class="section">
+    <div class="label">04 / CREATIONS</div>
+    <h2>MY <span>PROJECTS</span></h2>
+
+    <div class="projects">
+      <div class="project">
+        <div class="num">001</div>
+        <div><small>WEB DEVELOPMENT</small><h3>PERSONAL PORTFOLIO</h3><p>A personal digital space for DescentOfAngel.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JAVASCRIPT</span></div></div>
+        <div class="arrow">↗</div>
+      </div>
+      <div class="project">
+        <div class="num">002</div>
+        <div><small>EXPERIMENT</small><h3>FUTURE SYSTEM</h3><p>Exploring futuristic interfaces and digital systems.</p><div class="tags"><span>UI</span><span>DESIGN</span><span>CODE</span></div></div>
+        <div class="arrow">↗</div>
+      </div>
+      <div class="project">
+        <div class="num">003</div>
+        <div><small>COMING SOON</small><h3>NEXT PROJECT</h3><p>Something new is currently being built.</p><div class="tags"><span>???</span></div></div>
+        <div class="arrow">↗</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="label">05 / CONNECTION</div>
+    <h2>LET'S BUILD<br><span>SOMETHING.</span></h2>
+    <p>Have an idea? Want to say hello? Connect with me.</p>
+
+    <a class="email" href="mailto:descentofangel1@gmail.com">
+      <span>EMAIL</span><strong>descentofangel1@gmail.com</strong>
+    </a>
+    <br>
+    <button id="contactBtn">INITIALIZE CONNECTION →</button>
+    <p id="message"></p>
+  </section>
+
+  <footer>
+    <div><strong>DAWN TILL DUSK<span>.</span></strong><small>IN IT</small></div>
+    <div>© 2026 DESCENTOFANGEL</div>
+    <div class="online">● SYSTEM ONLINE</div>
+  </footer>
+
+  <script>
+    const words=["CODER","WEB DEVELOPER","GAMER","TECH ENTHUSIAST","CREATOR","PROBLEM SOLVER"];
+    let word=0,letter=0,deleting=false;
+    function typeWriter(){
+      const el=document.getElementById("typing");
+      const current=words[word];
+      if(!deleting){
+        el.textContent=current.substring(0,letter+1);
+        letter++;
+        if(letter===current.length){deleting=true;setTimeout(typeWriter,1400);return;}
+      }else{
+        el.textContent=current.substring(0,letter-1);
+        letter--;
+        if(letter===0){deleting=false;word=(word+1)%words.length;}
+      }
+      setTimeout(typeWriter,deleting?45:90);
+    }
+    typeWriter();
+
+    document.getElementById("contactBtn").addEventListener("click",()=>{
+      const msg=document.getElementById("message");
+      msg.textContent="> CONNECTION INITIALIZED ✓";
+      setTimeout(()=>msg.textContent="> EMAIL: descentofangel1@gmail.com",2000);
+      setTimeout(()=>msg.textContent="> DAWN TILL DUSK. IN IT. SYSTEM READY.",4500);
+    });
+
+    document.addEventListener("mousemove",(e)=>{
+      const glow=document.getElementById("glow");
+      glow.style.left=(e.clientX-275)+"px";
+      glow.style.top=(e.clientY-275)+"px";
+    });
+  </script>
+</body>
+</html>
